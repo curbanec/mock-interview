@@ -12,6 +12,13 @@ public class SecretSantaMatcher {
     // (i + 1) % size moves one seat forward, and the % wraps the last index back to 0, so the circle closes.
     public Map<Participant, Participant> doMatches(List<Participant> participants){
 
+        if(participants == null){
+            throw new RuntimeException("participants was null!");
+        }
+        if(participants.size()<2){
+            throw new RuntimeException("the program needs to have more than 1 person to match");
+        }
+
         Map<Participant, Participant> santaMatches = new HashMap<>();
 
         List<Participant> copy = new ArrayList<>(participants);
