@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": ["Edit", "Write"]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 \"$HOME/.claude/hooks/speak.py\"" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "pkill -x say || true" }
+        ]
+      }
+    ]
+  }
+}
