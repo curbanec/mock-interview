@@ -2,15 +2,28 @@ package main;
 
 import main.pojo.Participant;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 // make secret santa matcher stateless
 // static has nothing to do with thread safety!!!
 // it only means that the method or field belongs to the class and not the instance
 // top level classes cant be static
 public class SecretSantaMatcher {
+    public SecretSantaMatcher(ConcurrentHashMap<Participant, HashSet<Participant>> relations){
+        this.relations = relations;
+    }
+    private ConcurrentHashMap<Participant, HashSet<Participant>> relations;
+    private SecretSantaHistory secretSantaHistory = new SecretSantaHistory();
+    private final int RETRY_ATTEMPTS = 60;
 
     // (i + 1) % size moves one seat forward, and the % wraps the last index back to 0, so the circle closes.
-    public Map<Participant, Participant> doMatches(List<Participant> participants){
+    public synchronized Map<Participant, Participant> doMatches(List<Participant> participants){
+
+        int currentRetry=0;
+
+        if(participants.size()<=SecretSantaHistory.LOOKBACK_YEARS){
+            throw new RuntimeException("list too big");
+        }
 
         if(participants == null){
             throw new RuntimeException("participants was null!");
@@ -24,9 +37,28 @@ public class SecretSantaMatcher {
         List<Participant> copy = new ArrayList<>(participants);
         Collections.shuffle(copy);
 
-        for(int i=0; i<participants.size(); i++){
-            int j = (i+1) % copy.size();
-            santaMatches.put(copy.get(i), copy.get(j));
+        outer:
+        while (currentRetry <= RETRY_ATTEMPTS) {
+            for (int i = 0; i < participants.size(); i++) {
+                int j = (i + 1) % copy.size();
+                if (secretSantaHistory.canAdd(copy.get(i), copy.get(j), this.relations)) {
+                    santaMatches.put(copy.get(i), copy.get(j));
+                } else {
+                    Collections.shuffle(copy);
+                    santaMatches.clear();
+                    currentRetry++;
+                    continue outer;
+                }
+
+            }
+            for (var item : santaMatches.entrySet()) {
+                secretSantaHistory.addPick(item.getKey(), item.getValue());
+            }
+            break;
+        }
+
+        if(currentRetry>=RETRY_ATTEMPTS){
+            throw new RuntimeException("couldnt match :(");
         }
 
         return santaMatches;

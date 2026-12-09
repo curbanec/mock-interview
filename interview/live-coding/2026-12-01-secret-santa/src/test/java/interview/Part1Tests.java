@@ -7,20 +7,24 @@ import main.pojo.Participant;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 class Part1Tests {
 
     @Test
     void failOnNullParticipants() {
         List<Participant> participants = null;
-        SecretSantaMatcher secretSantaMatcher = new SecretSantaMatcher();
+        ConcurrentHashMap<Participant, HashSet<Participant>> relations = null;
+        SecretSantaMatcher secretSantaMatcher = new SecretSantaMatcher(relations);
         assertThrows(RuntimeException.class, () -> secretSantaMatcher.doMatches(participants));
     }
     @Test
     void failOnLessThan2participants() {
-        List<Participant> participants = new ArrayList<>(List.of(new Participant("chris", "piano")));
-        SecretSantaMatcher secretSantaMatcher = new SecretSantaMatcher();
+        var participants = new ArrayList<>(List.of(new Participant("chris")));
+        ConcurrentHashMap<Participant, HashSet<Participant>> relations = null;
+        SecretSantaMatcher secretSantaMatcher = new SecretSantaMatcher(relations);
         assertThrows(RuntimeException.class, () -> secretSantaMatcher.doMatches(participants));
     }
 }

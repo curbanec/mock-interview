@@ -3,9 +3,8 @@ package main;
 import main.pojo.Participant;
 
 import java.sql.Array;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -17,12 +16,12 @@ public class Main {
 
         // validations - you need at least 3 people for secret santa
 
-        Participant chris = new Participant("chris", "piano");
-        Participant kat = new Participant("kat", "shoe");
-        Participant melissa = new Participant("melissa", "hairbrush");
-        Participant mom = new Participant("mom", "phone");
-        Participant dad = new Participant("dad", "rock");
-        Participant rueben = new Participant("rueben", "bowtie");
+        Participant chris = new Participant("chris");
+        Participant kat = new Participant("kat");
+        Participant melissa = new Participant("melissa");
+        Participant mom = new Participant("mom");
+        Participant dad = new Participant("dad");
+        Participant rueben = new Participant("rueben");
 
         // many people could be using this application at the same time.
         // for every person participating, they need to get matched with someone else
@@ -38,15 +37,29 @@ public class Main {
         participants.add(dad);
         participants.add(rueben);
 
-        SecretSantaMatcher secretSantaMatcher = new SecretSantaMatcher();
-        Map<Participant, Participant> matches = secretSantaMatcher.doMatches(participants);
-        System.out.println();
+        ConcurrentHashMap<Participant, HashSet<Participant>> relations = new ConcurrentHashMap<>();
+        relations.put(chris, new HashSet<>(List.of(melissa)));
+        relations.put(melissa, new HashSet<>(List.of(chris)));
 
-        for(Map.Entry<Participant, Participant> e: matches.entrySet()){
+
+        // 1 matcher per family design
+        SecretSantaMatcher secretSantaMatcher = new SecretSantaMatcher(relations);
+        Map<Participant, Participant> matches1 = secretSantaMatcher.doMatches(participants);
+        System.out.println("Year 1 matches!");
+        for(Map.Entry<Participant, Participant> e: matches1.entrySet()){
+            System.out.println(e.getKey().toString() + " is matched with : " + e.getValue().toString());
+        }
+        System.out.println("Year 2 matches!");
+        Map<Participant, Participant> matches2 = secretSantaMatcher.doMatches(participants);
+        for(Map.Entry<Participant, Participant> e: matches2.entrySet()){
             System.out.println(e.getKey().toString() + " is matched with : " + e.getValue().toString());
         }
 
+        System.out.println("Year 3 matches!");
+        Map<Participant, Participant> matches3 = secretSantaMatcher.doMatches(participants);
+        for(Map.Entry<Participant, Participant> e: matches3.entrySet()){
+            System.out.println(e.getKey().toString() + " is matched with : " + e.getValue().toString());
+        }
+        System.out.println("complete");
     }
-
-
 }

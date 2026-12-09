@@ -103,3 +103,5 @@ class SanityTest {
   "files": {}
 }
 ```
+
+Create an empty `<session>/notes.md` for my personal notes.
