@@ -6,8 +6,6 @@ import lombok.AllArgsConstructor;
 // and then we don't even know if that will be properly represented.
 public class Participant {
     private final String name;
-
-
     public String toString(){
         return this.name;
     }

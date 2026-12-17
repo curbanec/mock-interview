@@ -21,7 +21,7 @@ All paths are relative to the repo root. If there is no `banks/` folder in the c
    - `pom.xml` from the template below, with `PROBLEM` replaced by the problem name.
    - An empty package: `src/main/java/interview/`.
    - `src/test/java/interview/SanityTest.java` from the template below.
-   - If `problem.md` has a "Starter code / visible tests" section, create each file it lists at the path it gives (relative to the session folder), with the content unchanged. Take nothing from any other section, especially hidden tests or interviewer notes. Don't create any other classes.
+   - If `problem.md` has a "Starter code / visible tests" section, create each file it lists at the path it gives (relative to the session folder), with the content unchanged. A listed file at the same path as one you created above (such as `pom.xml`) replaces it. Take nothing from any other section, especially hidden tests or interviewer notes. Don't create any other classes.
    - Run `mvn -q test` in the session folder and confirm the build is green. If `mvn` isn't on the PATH, say so instead.
 6. For `system-design`, create `<session>/design.excalidraw` from the empty template below. No Maven project.
 7. Print the absolute path of the session folder. Remind me to open that folder (not the repo root) as the IntelliJ project and to launch `claude` from inside it.
