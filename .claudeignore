@@ -1,0 +1,24 @@
+# Interviewer rules: must not leak into the claude.ai project,
+# or Claude there starts acting as the strict interviewer
+CLAUDE.md
+**/CLAUDE.md
+.claude/
+**/.claude/
+
+# Unattempted problems and hidden parts/notes (spoilers)
+banks/
+**/.interviewer/
+
+# Build output and IDE clutter
+target/
+**/target/
+out/
+.idea/
+*.iml
+.DS_Store
+.git/
+
+# Setup files with no review value
+templates/
+.claudeignore
+.gitignore
